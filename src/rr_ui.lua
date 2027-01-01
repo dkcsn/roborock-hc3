@@ -12,6 +12,12 @@ local PAGES = {
 local ALL = {}
 for _, p in pairs(PAGES) do for _, id in ipairs(p) do ALL[id] = true end end
 ALL.robot = true
+-- Hiding an element on HC3 leaves the empty frame around its row. build.sh names the frames "row_<first element>", and render() hides those too.
+local FRAME = {} -- element -> first element in its row, for rows with more than one
+for _, row in ipairs({ { "tabHome", "tabRooms", "tabCare", "tabSetup" }, { "btnSend", "btnDemo" }, { "key1", "key2", "key3" }, { "key4", "key5", "key6" }, { "key7", "key8", "key9" },
+  { "keyDel", "key0", "keyOk" }, { "btnBack", "btnResend" }, { "btnStart", "btnPause", "btnDock" }, { "btnFind", "btnRefresh" }, { "btnEmpty", "btnWash", "btnDry" }, { "btnEvents", "btnLogout" } }) do
+  for _, id in ipairs(row) do FRAME[id] = row[1] end
+end
 
 local function same(a, b)
   if type(a) ~= "table" or type(b) ~= "table" then return a == b end
@@ -26,6 +32,8 @@ function QuickApp:put(id, prop, v)
 end
 function QuickApp:say(text, bad)
   self:put("msg", "text", text == "" and " " or (bad and "⚠️ " or "") .. text)
+  self:put("msg", "visible", text ~= "")
+  self:put("row_msg", "visible", text ~= "")
 end
 local function opts(list) local o = {} for i, v in ipairs(list) do o[i] = { type = "option", text = v[2], value = v[1] } end return json.util.InitArray(o) end
 local function choices(prefix, keys, label) local o = {} for i, k in ipairs(keys) do o[i] = { k, (label and RR.t(label) .. ": " or "") .. RR.t(prefix .. k) } end return opts(o) end
@@ -59,7 +67,13 @@ function QuickApp:render()
     self:put("btnBack", "text", "◀ " .. t("back"))
   elseif r then self:renderMain(r, t)
   else self:put("hero", "text", RR.art.steps(3, t("a_connecting"), t("sending"))) end
-  for id in pairs(ALL) do self:put(id, "visible", show[id] == true) end
+  local frames = {}
+  for id in pairs(ALL) do
+    local on, first = show[id] == true, FRAME[id] or id
+    self:put(id, "visible", on)
+    frames[first] = frames[first] or on
+  end
+  for first, on in pairs(frames) do self:put("row_" .. first, "visible", on) end
 end
 
 function QuickApp:renderMain(r, t)

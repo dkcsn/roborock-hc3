@@ -52,7 +52,7 @@ The QuickApp variable `state` always holds the current state as JSON:
 
 ```json
 {
-  "version": "1.0.0", "connected": true, "demo": false, "selected": "Downstairs",
+  "version": "1.0.1", "connected": true, "demo": false, "selected": "Downstairs",
   "robots": [{
     "id": "...", "name": "Downstairs", "model": "roborock.vacuum.xxx", "online": true,
     "activity": "cleaning", "state": 18, "cleaning": true, "docked": false,

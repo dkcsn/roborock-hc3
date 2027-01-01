@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+- Fixed large empty areas on HC3: hidden rows no longer take up space on any page
+- Messages are now shown at the bottom, so buttons do not move when one appears
+
 ## 1.0.0 - 2027-01-01
 
 First release. Developed with a simulated robot; not yet tested with a real one.

@@ -17,7 +17,6 @@
 --%%file:src/rr_onboarding.lua,rr_onboarding
 --%%file:src/rr_ui.lua,rr_ui
 --%%u:{label="hero",text="Roborock"}
---%%u:{label="msg",text=" "}
 --%%u:{{button="tabHome",text="Control",visible=false,onReleased="uiTab"},{button="tabRooms",text="Rooms",visible=false,onReleased="uiTab"},{button="tabCare",text="Care",visible=false,onReleased="uiTab"},{button="tabSetup",text="Settings",visible=false,onReleased="uiTab"}}
 --%%u:{select="language",text="Language",visible=false,onToggled="uiLanguage",options={}}
 --%%u:{select="email",text="E-mail",visible=false,onToggled="uiEmail",options={}}
@@ -44,10 +43,11 @@
 --%%u:{{button="btnEmpty",text="Empty dustbin",visible=false,onReleased="uiEmpty"},{button="btnWash",text="Wash mop",visible=false,onReleased="uiWash"},{button="btnDry",text="Dry mop",visible=false,onReleased="uiDry"}}
 --%%u:{multi="devices",text="Devices",visible=false,onToggled="uiDevices",options={}}
 --%%u:{{button="btnEvents",text="Scene events",visible=false,onReleased="uiEvents"},{button="btnLogout",text="Sign out",visible=false,onReleased="uiLogout"}}
+--%%u:{label="msg",text=" ",visible=false}
 --%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the rr_* files.
-RR.VERSION = "1.0.0"
+RR.VERSION = "1.0.1"
 local K = RR.cloud
 
 function QuickApp:onInit()

@@ -9,6 +9,22 @@ local function wait(cond, what, next_, n)
   if n > 400 then t:expect(false, what .. " (timeout)") return t:finish() end
   setTimeout(function() wait(cond, what, next_, n + 1) end, 1000)
 end
+local checked = 0
+local function checkFrames(self) -- the frame of each row in main.lua is visible exactly when something in the row is
+  local function leaves(x, out) if x.components then for _, c in ipairs(x.components) do leaves(c, out) end elseif x.name then out[#out + 1] = x.name end return out end
+  local layout = self:getView()
+  local body = (layout["$jason"] or layout).body
+  for _, item in ipairs(body.sections.items) do
+    local row, any = leaves(item, {}), false
+    if row[1] ~= "hero" then
+      for _, id in ipairs(row) do any = any or self.view[id .. ".visible"] == true end
+      checked = checked + 1
+      if (self.view["row_" .. row[1] .. ".visible"] == true) ~= any then t:expect(false, "frame of " .. row[1] .. " on " .. self.page .. "/" .. self.tab) end
+    end
+  end
+end
+local render = QuickApp.render
+function QuickApp:render() render(self) checkFrames(self) end
 function QuickApp:onInit()
   api.get = (function(old) return function(p, ...) if p == "/users" then return { { id = 2, name = "A", email = "a@example.com" }, { id = 3, email = "" }, { id = 4, email = "A@example.com" } }, 200 end return old(p, ...) end end)(api.get)
   local emit = self.emit
@@ -23,6 +39,7 @@ function QuickApp:onInit()
   t:expect(view(self, "btnSend", "text"):find("Send mig en kode", 1, true), "danish button")
   for k, row in pairs(RR.texts) do for _, l in ipairs(RR.LANGS) do if not row[l[1]] then t:expect(false, "missing " .. l[1] .. " " .. k) end end end
   for c = 1, 110 do local k = RR.errorKey(c) if not RR.texts[k] then t:expect(false, "no text for " .. k) end local d = RR.errorKey(c, true) if not RR.texts[d] then t:expect(false, d) end end
+  self.pending, self.page = { email = "a@example.com" }, "code" self:render() self.pending, self.page = nil, "welcome"
   self:uiDemo()
   local r = self.robots.demo
   local io = self.demoIo.sim
@@ -92,6 +109,7 @@ function QuickApp:onInit()
                 self:uiLogout()
                 t:assert_eq(self.page, "welcome", "demo left")
                 t:expect(next(self.childDevices) == nil, "demo devices removed")
+                t:expect(checked > 200, "row frames checked: " .. checked)
                 t:finish()
               end)
             end)
