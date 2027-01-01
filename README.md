@@ -28,7 +28,7 @@ A QuickApp that brings Roborock robot vacuums to Fibaro Home Center 3 (and Yubii
 
 You need a Home Center 3 with internet access, and a robot that is already set up in the **Roborock** app (not Mi Home).
 
-1. Download `Roborock-HC3-v1.0.2.fqa` from [Releases](../../releases/latest).
+1. Download `Roborock-HC3-v1.0.3.fqa` from [Releases](../../releases/latest).
 2. In the HC3 web interface, open **Settings → Devices → Add device → Other device → Upload file** and choose the file.
 3. Open the new *Roborock* device and choose your language.
 4. Choose the e-mail address you use in the Roborock app and press **Send me a code**. The list contains the addresses of your HC3 users. If yours is missing, enter it in the QuickApp variable `email` and save.
@@ -130,6 +130,7 @@ tests/run.sh                          # run the tests
 | `src/rr_crypto.lua` | MD5, SHA-256, HMAC, AES, CRC |
 | `src/rr_robot.lua` | Status and commands for one robot |
 | `src/rr_onboarding.lua` | Sign-in guide |
+| `src/rr_view.lua` | Sends pages to HC3 in the right order |
 | `src/rr_ui.lua`, `src/rr_art.lua` | Pages and SVG cards |
 | `src/rr_i18n.lua` | Translations |
 | `src/rr_children.lua`, `src/rr_api.lua` | Child devices, public API |

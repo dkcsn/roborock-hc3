@@ -9,35 +9,12 @@ local PAGES = {
   care = { "care", "btnEmpty", "btnWash", "btnDry" },
   setup = { "language", "devices", "btnEvents", "btnLogout", "info" }
 }
-local ALL = {}
-for _, p in pairs(PAGES) do for _, id in ipairs(p) do ALL[id] = true end end
-ALL.robot = true
--- Hiding an element on HC3 leaves the empty frame around its row. build.sh names the frames "row_<first element>", and render() hides those too.
-local FRAME = {} -- element -> first element in its row, for rows with more than one
-for _, row in ipairs({ { "tabHome", "tabRooms", "tabCare", "tabSetup" }, { "btnSend", "btnDemo" }, { "key1", "key2", "key3" }, { "key4", "key5", "key6" }, { "key7", "key8", "key9" },
-  { "keyDel", "key0", "keyOk" }, { "btnBack", "btnResend" }, { "btnStart", "btnPause", "btnDock" }, { "btnFind", "btnRefresh" }, { "btnWash", "btnDry" }, { "btnEvents", "btnLogout" } }) do
-  for _, id in ipairs(row) do FRAME[id] = row[1] end
-end
-
-local function same(a, b)
-  if type(a) ~= "table" or type(b) ~= "table" then return a == b end
-  return json.encode(a) == json.encode(b)
-end
-function QuickApp:put(id, prop, v)
-  self.view = self.view or {}
-  local k = id .. "." .. prop
-  if self.view[k] ~= nil and same(self.view[k], v) then return end
-  self.view[k] = v
-  self:updateView(id, prop, v)
-end
--- The chosen button gets another colour; its text and size stay the same. HC3 shows "color" as the button's background.
--- This tone is readable with the dark text of the light theme and the light text of the dark theme.
-local CHOSEN = "#0f8a7e"
-function QuickApp:mark(id, on) self:put(id, "color", on and CHOSEN or "") end
+local ROWS = { { "language" }, { "email" }, { "region" }, { "btnSend", "btnDemo" }, { "key1", "key2", "key3" }, { "key4", "key5", "key6" }, { "key7", "key8", "key9" }, { "keyDel", "key0", "keyOk" }, { "btnBack", "btnResend" },
+  { "tabHome", "tabRooms", "tabCare", "tabSetup" }, { "robot" }, { "btnStart", "btnPause", "btnDock" }, { "routine" }, { "btnRoutine" }, { "btnFind", "btnRefresh" }, { "rooms" }, { "mode" }, { "fan" }, { "water" }, { "route" }, { "passes" }, { "btnClean" },
+  { "care" }, { "btnEmpty" }, { "btnWash", "btnDry" }, { "devices" }, { "btnEvents", "btnLogout" }, { "info" } }
+function QuickApp:slot(id) return id end
 function QuickApp:say(text, bad)
-  self:put("msg", "text", text == "" and " " or (bad and "⚠️ " or "") .. text)
-  self:put("msg", "visible", text ~= "")
-  self:put("row_msg", "visible", text ~= "")
+  self:message((bad and text ~= "" and "⚠️ " or "") .. text)
 end
 local function opts(list) local o = {} for i, v in ipairs(list) do o[i] = { type = "option", text = v[2], value = v[1] } end return json.util.InitArray(o) end
 local function choices(prefix, keys, label) local o = {} for i, k in ipairs(keys) do o[i] = { k, (label and RR.t(label) .. ": " or "") .. RR.t(prefix .. k) } end return opts(o) end
@@ -71,13 +48,9 @@ function QuickApp:render()
     self:put("btnBack", "text", "◀ " .. t("back"))
   elseif r then self:renderMain(r, t)
   else self:put("hero", "text", RR.art.steps(3, t("a_connecting"), t("sending"))) end
-  local frames = {}
-  for id in pairs(ALL) do
-    local on, first = show[id] == true, FRAME[id] or id
-    self:put(id, "visible", on)
-    frames[first] = frames[first] or on
-  end
-  for first, on in pairs(frames) do self:put("row_" .. first, "visible", on) end
+  local active = {}
+  for id, on in pairs(show) do if on then active[id] = id end end
+  self:showPage(ROWS, active)
 end
 
 function QuickApp:renderMain(r, t)
@@ -151,7 +124,7 @@ function QuickApp:uiLanguage(e)
   self:say(self.page == "welcome" and RR.t("email_hint") or "")
   self:render()
 end
-function QuickApp:uiTab(e) self.tab = ({ tabHome = "home", tabRooms = "rooms", tabCare = "care", tabSetup = "setup" })[e.elementName] self.confirm = nil self:render() end
+function QuickApp:uiTab(e) self.tab = ({ tabHome = "home", tabRooms = "rooms", tabCare = "care", tabSetup = "setup" })[e.elementName] self.confirm = nil self:remark("tabHome", "tabRooms", "tabCare", "tabSetup") self:render() end
 function QuickApp:uiRobot(e) self.selected = one(e) self:internalStorageSet("selected", self.selected) self:render() end
 function QuickApp:uiStart() self:start() end
 function QuickApp:uiPause() self:pause() end

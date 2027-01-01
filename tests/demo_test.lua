@@ -9,22 +9,6 @@ local function wait(cond, what, next_, n)
   if n > 400 then t:expect(false, what .. " (timeout)") return t:finish() end
   setTimeout(function() wait(cond, what, next_, n + 1) end, 1000)
 end
-local checked = 0
-local function checkFrames(self) -- the frame of each row in main.lua is visible exactly when something in the row is
-  local function leaves(x, out) if x.components then for _, c in ipairs(x.components) do leaves(c, out) end elseif x.name then out[#out + 1] = x.name end return out end
-  local layout = self:getView()
-  local body = (layout["$jason"] or layout).body
-  for _, item in ipairs(body.sections.items) do
-    local row, any = leaves(item, {}), false
-    if row[1] ~= "hero" then
-      for _, id in ipairs(row) do any = any or self.view[id .. ".visible"] == true end
-      checked = checked + 1
-      if (self.view["row_" .. row[1] .. ".visible"] == true) ~= any then t:expect(false, "frame of " .. row[1] .. " on " .. self.page .. "/" .. self.tab) end
-    end
-  end
-end
-local render = QuickApp.render
-function QuickApp:render() render(self) checkFrames(self) end
 function QuickApp:onInit()
   api.get = (function(old) return function(p, ...) if p == "/users" then return { { id = 2, name = "A", email = "a@example.com" }, { id = 3, email = "" }, { id = 4, email = "A@example.com" } }, 200 end return old(p, ...) end end)(api.get)
   local emit = self.emit
@@ -49,7 +33,7 @@ function QuickApp:onInit()
     local n = 0 for _ in pairs(self.childMap.demo) do n = n + 1 end
     t:assert_eq(n, 4, "four child devices")
     self:uiTab({ elementName = "tabRooms" })
-    t:expect(view(self, "tabRooms", "color") ~= "" and view(self, "tabHome", "color") == "", "only the open tab is coloured")
+    t:expect(view(self, "tabRooms", "value") == "true" and view(self, "tabHome", "value") == "false", "only the open tab is marked")
     t:assert_eq({ view(self, "tabRooms", "text"), view(self, "tabHome", "text") }, { RR.t("tab_rooms"), RR.t("tab_home") }, "tab text does not change")
     t:expect(view(self, "rooms", "visible") and not view(self, "btnStart", "visible"), "rooms tab")
     self:uiClean()
@@ -111,7 +95,7 @@ function QuickApp:onInit()
                 self:uiLogout()
                 t:assert_eq(self.page, "welcome", "demo left")
                 t:expect(next(self.childDevices) == nil, "demo devices removed")
-                t:expect(checked > 200, "row frames checked: " .. checked)
+                page.result(t)
                 t:finish()
               end)
             end)

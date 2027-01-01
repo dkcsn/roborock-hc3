@@ -4,7 +4,7 @@ cd "${0:h}/.."
 one() {
   local f=$1 name=.run_${1:t} out rc args=(--api local)
   [[ $f == *demo* ]] && args+=(--step)
-  cat main.lua $f > $name
+  if [[ $f == *demo* ]]; then cat main.lua tests/page.lua $f > $name; else cat main.lua $f > $name; fi
   out=$(flua $args $name 2>&1); rc=$?
   rm -f $name
   print -r -- "$out" | sed $'s/\033\\[[0-9;]*m//g' | grep -E "${V:-FAIL|failures|ERROR|rror:|exited}" | sed "s/^/${f:t}: /"

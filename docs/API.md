@@ -6,7 +6,7 @@ Call the methods from scenes and QuickApps:
 fibaro.call(ID, "method", ...)
 ```
 
-`ID` is shown at the bottom of the **Settings** tab. Every method except `refreshStatus`, `getState`, `subscribe` and `unsubscribe` accepts a robot name or ID as an extra last argument. Without it, the robot selected in the UI is used. To pass the robot, fill in all earlier arguments, for example `fibaro.call(ID, "cleanRooms", "Kitchen", 1, "Upstairs")`.
+`ID` is shown at the bottom of the **Setup** tab. Every method except `refreshStatus`, `getState`, `subscribe` and `unsubscribe` accepts a robot name or ID as an extra last argument. Without it, the robot selected in the UI is used. To pass the robot, fill in all earlier arguments, for example `fibaro.call(ID, "cleanRooms", "Kitchen", 1, "Upstairs")`.
 
 ## Control
 
@@ -52,7 +52,7 @@ The QuickApp variable `state` always holds the current state as JSON:
 
 ```json
 {
-  "version": "1.0.2", "connected": true, "demo": false, "selected": "Downstairs",
+  "version": "1.0.3", "connected": true, "demo": false, "selected": "Downstairs",
   "robots": [{
     "id": "...", "name": "Downstairs", "model": "roborock.vacuum.xxx", "online": true,
     "activity": "cleaning", "state": 18, "cleaning": true, "docked": false,
@@ -91,4 +91,4 @@ Subscriptions survive restarts. Stop with `fibaro.call(ID, "unsubscribe", self.i
 
 ### For scenes
 
-Custom events: `Roborock_started`, `Roborock_finished`, `Roborock_paused`, `Roborock_problem`, `Roborock_lowbattery`. They are created on first use and can be switched off under **Settings**. They do not say which robot caused them: read `state` for that.
+Custom events: `Roborock_started`, `Roborock_finished`, `Roborock_paused`, `Roborock_problem`, `Roborock_lowbattery`. They are created on first use and can be switched off under **Setup**. They do not say which robot caused them: read `state` for that.

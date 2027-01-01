@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 - 2027-01-01
+
+- Fixed: on the HC3 web page, a shared row could show the contents of the page before. HC3 does not update hidden elements, so rows are now opened before their contents are sent
+- The open tab is now filled when chosen, drawn by HC3 itself. The colour used in the version before was not shown on the web page
+- Shorter tab names, so they are not cut off
+
 ## 1.0.2 - 2027-01-01
 
 - The open tab is shown with a colour instead of a dot, so buttons keep the same size

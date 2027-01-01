@@ -24,10 +24,10 @@ local T = {
   connected = "Connected. Found {1} robot(s).|Forbundet. Fandt {1} robot(ter).|Ansluten. Hittade {1} robot(ar).|Tilkoblet. Fant {1} robot(er).|Verbunden. {1} Roboter gefunden.|Połączono. Znaleziono robotów: {1}.",
   unsupported = "Not supported yet: {1}|Understøttes ikke endnu: {1}|Stöds inte ännu: {1}|Støttes ikke ennå: {1}|Noch nicht unterstützt: {1}|Jeszcze nieobsługiwane: {1}",
   -- tabs and controls
-  tab_home = "Control|Styring|Styrning|Styring|Steuerung|Sterowanie", tab_rooms = "Rooms|Rum|Rum|Rom|Räume|Pokoje",
-  tab_care = "Care|Pleje|Skötsel|Pleie|Pflege|Serwis", tab_setup = "Settings|Opsætning|Inställningar|Oppsett|Optionen|Ustawienia",
+  tab_home = "Control|Styring|Styrning|Styring|Steuern|Steruj", tab_rooms = "Rooms|Rum|Rum|Rom|Räume|Pokoje",
+  tab_care = "Care|Pleje|Skötsel|Pleie|Pflege|Serwis", tab_setup = "Setup|Opsæt|Ställ in|Oppsett|Setup|Opcje",
   robot = "Robot|Robot|Robot|Robot|Roboter|Robot",
-  start = "Start|Start|Starta|Start|Start|Start", pause = "Pause|Pause|Pausa|Pause|Pause|Pauza", resume = "Resume|Fortsæt|Fortsätt|Fortsett|Fortsetzen|Wznów", dock = "Dock|Til dock|Till dockan|Til dokk|Zur Station|Do stacji",
+  start = "Start|Start|Starta|Start|Start|Start", pause = "Pause|Pause|Pausa|Pause|Pause|Pauza", resume = "Resume|Fortsæt|Fortsätt|Fortsett|Fortsetzen|Wznów", dock = "Dock|Til dock|Dockan|Til dokk|Station|Do stacji",
   find = "Find robot|Find robot|Hitta roboten|Finn robot|Roboter finden|Znajdź robota", refresh = "Refresh|Opdater|Uppdatera|Oppdater|Aktualisieren|Odśwież",
   routine = "Routine|Rutine|Rutin|Rutine|Routine|Rutyna", run_routine = "Run routine|Kør rutine|Kör rutin|Kjør rutine|Routine starten|Uruchom rutynę",
   rooms = "Choose rooms|Vælg rum|Välj rum|Velg rom|Räume wählen|Wybierz pokoje",
@@ -41,7 +41,7 @@ local T = {
   empty = "Empty dustbin|Tøm støvbeholder|Töm dammbehållaren|Tøm støvbeholder|Staub entleeren|Opróżnij pojemnik", wash = "Wash mop|Vask mop|Tvätta moppen|Vask mopp|Mopp waschen|Wypierz mop", dry = "Dry mop|Tør mop|Torka moppen|Tørk mopp|Mopp trocknen|Susz mop", dry_stop = "Stop drying|Stop tørring|Stoppa torkning|Stopp tørking|Trocknen stoppen|Zatrzymaj suszenie",
   language = "Language|Sprog|Språk|Språk|Sprache|Język", devices = "Devices in HC3|Enheder i HC3|Enheter i HC3|Enheter i HC3|Geräte im HC3|Urządzenia w HC3",
   d_switch = "Start/stop switch|Start/stop-kontakt|Start/stopp-brytare|Start/stopp-bryter|Start/Stopp-Schalter|Przełącznik start/stop", d_battery = "Battery|Batteri|Batteri|Batteri|Akku|Bateria", d_problem = "Problem|Problem|Problem|Problem|Problem|Problem", d_care = "Maintenance|Vedligehold|Underhåll|Vedlikehold|Wartung|Konserwacja",
-  ev_on = "Scene events: on|Scene-hændelser: til|Scenhändelser: på|Scenehendelser: på|Szenen-Ereignisse: ein|Zdarzenia scen: wł.", ev_off = "Scene events: off|Scene-hændelser: fra|Scenhändelser: av|Scenehendelser: av|Szenen-Ereignisse: aus|Zdarzenia scen: wył.",
+  ev_on = "Scene events: on|Scene-hændelser: til|Scenhändelser: på|Scenehendelser: på|Szenen-Events: an|Zdarzenia scen: wł.", ev_off = "Scene events: off|Scene-hændelser: fra|Scenhändelser: av|Scenehendelser: av|Szenen-Events: aus|Zdarzenia scen: wył.",
   logout = "Sign out|Log ud|Logga ut|Logg ut|Abmelden|Wyloguj", demo_exit = "Leave demo|Forlad demo|Lämna demon|Forlat demo|Demo beenden|Zakończ demo", confirm = "Tap again to confirm|Tryk igen for at bekræfte|Tryck igen för att bekräfta|Trykk igjen for å bekrefte|Zum Bestätigen erneut tippen|Naciśnij ponownie",
   api_info = "For scenes and other QuickApps, use device ID|Til scener og andre QuickApps: brug enheds-ID|För scener och andra QuickApps: använd enhets-ID|For scener og andre QuickApps: bruk enhets-ID|Für Szenen und andere QuickApps: Geräte-ID|Dla scen i innych QuickApps: ID urządzenia",
   -- care
