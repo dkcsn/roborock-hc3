@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2027-01-01
+
+- The open tab is shown with a colour instead of a dot, so buttons keep the same size
+- "Empty dustbin" has its own row, so long texts fit in every language
+
 ## 1.0.1 - 2027-01-01
 
 - Fixed large empty areas on HC3: hidden rows no longer take up space on any page

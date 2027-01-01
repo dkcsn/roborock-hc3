@@ -49,6 +49,8 @@ function QuickApp:onInit()
     local n = 0 for _ in pairs(self.childMap.demo) do n = n + 1 end
     t:assert_eq(n, 4, "four child devices")
     self:uiTab({ elementName = "tabRooms" })
+    t:expect(view(self, "tabRooms", "color") ~= "" and view(self, "tabHome", "color") == "", "only the open tab is coloured")
+    t:assert_eq({ view(self, "tabRooms", "text"), view(self, "tabHome", "text") }, { RR.t("tab_rooms"), RR.t("tab_home") }, "tab text does not change")
     t:expect(view(self, "rooms", "visible") and not view(self, "btnStart", "visible"), "rooms tab")
     self:uiClean()
     t:expect(view(self, "msg", "text"):find("mindst ét rum", 1, true), "asks for a room")

@@ -15,7 +15,7 @@ ALL.robot = true
 -- Hiding an element on HC3 leaves the empty frame around its row. build.sh names the frames "row_<first element>", and render() hides those too.
 local FRAME = {} -- element -> first element in its row, for rows with more than one
 for _, row in ipairs({ { "tabHome", "tabRooms", "tabCare", "tabSetup" }, { "btnSend", "btnDemo" }, { "key1", "key2", "key3" }, { "key4", "key5", "key6" }, { "key7", "key8", "key9" },
-  { "keyDel", "key0", "keyOk" }, { "btnBack", "btnResend" }, { "btnStart", "btnPause", "btnDock" }, { "btnFind", "btnRefresh" }, { "btnEmpty", "btnWash", "btnDry" }, { "btnEvents", "btnLogout" } }) do
+  { "keyDel", "key0", "keyOk" }, { "btnBack", "btnResend" }, { "btnStart", "btnPause", "btnDock" }, { "btnFind", "btnRefresh" }, { "btnWash", "btnDry" }, { "btnEvents", "btnLogout" } }) do
   for _, id in ipairs(row) do FRAME[id] = row[1] end
 end
 
@@ -30,6 +30,10 @@ function QuickApp:put(id, prop, v)
   self.view[k] = v
   self:updateView(id, prop, v)
 end
+-- The chosen button gets another colour; its text and size stay the same. HC3 shows "color" as the button's background.
+-- This tone is readable with the dark text of the light theme and the light text of the dark theme.
+local CHOSEN = "#0f8a7e"
+function QuickApp:mark(id, on) self:put(id, "color", on and CHOSEN or "") end
 function QuickApp:say(text, bad)
   self:put("msg", "text", text == "" and " " or (bad and "⚠️ " or "") .. text)
   self:put("msg", "visible", text ~= "")
@@ -80,7 +84,8 @@ function QuickApp:renderMain(r, t)
   local s = r.st
   self:put("hero", "text", RR.art.hero(r, self.demo))
   for _, p in ipairs({ { "tabHome", "home" }, { "tabRooms", "rooms" }, { "tabCare", "care" }, { "tabSetup", "setup" } }) do
-    self:put(p[1], "text", (self.tab == p[2] and "● " or "") .. t("tab_" .. p[2]))
+    self:put(p[1], "text", t("tab_" .. p[2]))
+    self:mark(p[1], self.tab == p[2])
   end
   if #self.order > 1 then
     local o = {}

@@ -40,14 +40,15 @@
 --%%u:{select="passes",text="Passes",visible=false,onToggled="uiSetting",options={}}
 --%%u:{button="btnClean",text="Clean selected rooms",visible=false,onReleased="uiClean"}
 --%%u:{label="care",text=" ",visible=false}
---%%u:{{button="btnEmpty",text="Empty dustbin",visible=false,onReleased="uiEmpty"},{button="btnWash",text="Wash mop",visible=false,onReleased="uiWash"},{button="btnDry",text="Dry mop",visible=false,onReleased="uiDry"}}
+--%%u:{button="btnEmpty",text="Empty dustbin",visible=false,onReleased="uiEmpty"}
+--%%u:{{button="btnWash",text="Wash mop",visible=false,onReleased="uiWash"},{button="btnDry",text="Dry mop",visible=false,onReleased="uiDry"}}
 --%%u:{multi="devices",text="Devices",visible=false,onToggled="uiDevices",options={}}
 --%%u:{{button="btnEvents",text="Scene events",visible=false,onReleased="uiEvents"},{button="btnLogout",text="Sign out",visible=false,onReleased="uiLogout"}}
 --%%u:{label="msg",text=" ",visible=false}
 --%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the rr_* files.
-RR.VERSION = "1.0.1"
+RR.VERSION = "1.0.2"
 local K = RR.cloud
 
 function QuickApp:onInit()
