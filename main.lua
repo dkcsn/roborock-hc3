@@ -18,38 +18,19 @@
 --%%file:src/rr_view.lua,rr_view
 --%%file:src/rr_ui.lua,rr_ui
 --%%u:{label="hero",text="Roborock"}
---%%u:{{switch="tabHome",text="Control",value="false",visible=false,onReleased="uiTab"},{switch="tabRooms",text="Rooms",value="false",visible=false,onReleased="uiTab"},{switch="tabCare",text="Care",value="false",visible=false,onReleased="uiTab"},{switch="tabSetup",text="Settings",value="false",visible=false,onReleased="uiTab"}}
---%%u:{select="language",text="Language",visible=false,onToggled="uiLanguage",options={}}
---%%u:{select="email",text="E-mail",visible=false,onToggled="uiEmail",options={}}
---%%u:{select="region",text="Region",visible=false,onToggled="uiRegion",options={}}
---%%u:{{button="btnSend",text="Send code",visible=false,onReleased="uiSendCode"},{button="btnDemo",text="Demo",visible=false,onReleased="uiDemo"}}
---%%u:{{button="key1",text="1",visible=false,onReleased="uiKey"},{button="key2",text="2",visible=false,onReleased="uiKey"},{button="key3",text="3",visible=false,onReleased="uiKey"}}
---%%u:{{button="key4",text="4",visible=false,onReleased="uiKey"},{button="key5",text="5",visible=false,onReleased="uiKey"},{button="key6",text="6",visible=false,onReleased="uiKey"}}
---%%u:{{button="key7",text="7",visible=false,onReleased="uiKey"},{button="key8",text="8",visible=false,onReleased="uiKey"},{button="key9",text="9",visible=false,onReleased="uiKey"}}
---%%u:{{button="keyDel",text="⌫",visible=false,onReleased="uiKey"},{button="key0",text="0",visible=false,onReleased="uiKey"},{button="keyOk",text="✓",visible=false,onReleased="uiKey"}}
---%%u:{{button="btnBack",text="Back",visible=false,onReleased="uiBack"},{button="btnResend",text="New code",visible=false,onReleased="uiSendCode"}}
---%%u:{select="robot",text="Robot",visible=false,onToggled="uiRobot",options={}}
---%%u:{{button="btnStart",text="Start",visible=false,onReleased="uiStart"},{button="btnPause",text="Pause",visible=false,onReleased="uiPause"},{button="btnDock",text="Dock",visible=false,onReleased="uiDock"}}
---%%u:{select="routine",text="Routine",visible=false,onToggled="uiRoutine",options={}}
---%%u:{button="btnRoutine",text="Run routine",visible=false,onReleased="uiRunRoutine"}
---%%u:{{button="btnFind",text="Find robot",visible=false,onReleased="uiFind"},{button="btnRefresh",text="Refresh",visible=false,onReleased="uiRefresh"}}
---%%u:{multi="rooms",text="Rooms",visible=false,onToggled="uiRooms",options={}}
---%%u:{select="mode",text="Mode",visible=false,onToggled="uiSetting",options={}}
---%%u:{select="fan",text="Suction",visible=false,onToggled="uiSetting",options={}}
---%%u:{select="water",text="Water",visible=false,onToggled="uiSetting",options={}}
---%%u:{select="route",text="Route",visible=false,onToggled="uiSetting",options={}}
---%%u:{select="passes",text="Passes",visible=false,onToggled="uiSetting",options={}}
---%%u:{button="btnClean",text="Clean selected rooms",visible=false,onReleased="uiClean"}
---%%u:{label="care",text=" ",visible=false}
---%%u:{button="btnEmpty",text="Empty dustbin",visible=false,onReleased="uiEmpty"}
---%%u:{{button="btnWash",text="Wash mop",visible=false,onReleased="uiWash"},{button="btnDry",text="Dry mop",visible=false,onReleased="uiDry"}}
---%%u:{multi="devices",text="Devices",visible=false,onToggled="uiDevices",options={}}
---%%u:{{button="btnEvents",text="Scene events",visible=false,onReleased="uiEvents"},{button="btnLogout",text="Sign out",visible=false,onReleased="uiLogout"}}
+--%%u:{{switch="t1",text="-",value="false",visible=false,onReleased="uiPress"},{switch="t2",text="-",value="false",visible=false,onReleased="uiPress"},{switch="t3",text="-",value="false",visible=false,onReleased="uiPress"},{switch="t4",text="-",value="false",visible=false,onReleased="uiPress"}}
+--%%u:{label="card",text=" ",visible=false}
+--%%u:{multi="multi",text="Choose",visible=false,onToggled="uiPress",options={}}
+--%%u:{{switch="a1",text="-",value="false",visible=false,onReleased="uiPress"},{switch="a2",text="-",value="false",visible=false,onReleased="uiPress"},{switch="a3",text="-",value="false",visible=false,onReleased="uiPress"}}
+--%%u:{select="sel1",text="Choose",visible=false,onToggled="uiPress",options={}}
+--%%u:{select="sel2",text="Choose",visible=false,onToggled="uiPress",options={}}
+--%%u:{{switch="b1",text="-",value="false",visible=false,onReleased="uiPress"},{switch="b2",text="-",value="false",visible=false,onReleased="uiPress"},{switch="b3",text="-",value="false",visible=false,onReleased="uiPress"}}
+--%%u:{{switch="c1",text="-",value="false",visible=false,onReleased="uiPress"},{switch="c2",text="-",value="false",visible=false,onReleased="uiPress"},{switch="c3",text="-",value="false",visible=false,onReleased="uiPress"}}
+--%%u:{button="big",text="OK",visible=false,onReleased="uiPress"}
 --%%u:{label="msg",text=" ",visible=false}
---%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the rr_* files.
-RR.VERSION = "1.0.3"
+RR.VERSION = "1.0.4"
 local K = RR.cloud
 
 function QuickApp:onInit()

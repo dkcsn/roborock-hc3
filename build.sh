@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Tests, then packs dist/Roborock-HC3-v<version>.fqa. Two things are adjusted for HC3:
-# the classic renderer is switched on (needed for the SVG cards), and every row gets a name and no spacer, so hidden rows leave no empty space.
+# the classic renderer is switched on (needed for the SVG cards), and every row frame is always visible, because the HC3 web page never shows a frame that was hidden when the page was opened.
 set -e
 cd "${0:h}"; tests/run.sh
 v=$(sed -n 's/^RR.VERSION = "\(.*\)"/\1/p' main.lua); out=dist/Roborock-HC3-v$v.fqa
@@ -14,7 +14,7 @@ def leaves(x):
     return [l for c in x["components"] for l in leaves(c)] if "components" in x else [x]
 for item in body["items"]:
     c=leaves(item)
-    rows.append({"type":"horizontal" if len(c)>1 else "vertical","name":"row_"+c[0]["name"],"visible":any(l["visible"] for l in c),"style":{"weight":"1.2"},"components":c})
+    rows.append({"type":"horizontal","visible":True,"style":{"weight":"1.2"},"components":c}) # horizontal also for one element: a vertical frame is at least 50 px high
 body["items"]=rows
 json.dump(d,open(p,"w"),ensure_ascii=False,separators=(",",":")); print(len(rows),"rows, useUiView=false ->",p)
 P

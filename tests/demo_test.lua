@@ -2,7 +2,10 @@
 local realInit = QuickApp.onInit
 local t = require("flua-test").new()
 local events = {}
-local function view(self, id, prop) return self.view[id .. "." .. prop] end
+local function view(self, id, prop)
+  if prop == "visible" and id ~= "msg" then return self.active[self:slot(id)] == id end
+  return self.view[self:slot(id) .. "." .. prop]
+end
 local function wait(cond, what, next_, n)
   n = n or 0
   if cond() then t:expect(true, what) return next_() end
@@ -20,7 +23,7 @@ function QuickApp:onInit()
   for _, l in ipairs(RR.LANGS) do self:uiLanguage({ values = { l[1] } }) end
   t:assert_eq(RR.lang, "pl", "language switches")
   self:uiLanguage({ values = { "da" } })
-  t:expect(view(self, "btnSend", "text"):find("Send mig en kode", 1, true), "danish button")
+  t:expect(view(self, "btnSend", "text"):find("Send kode", 1, true), "danish button")
   for k, row in pairs(RR.texts) do for _, l in ipairs(RR.LANGS) do if not row[l[1]] then t:expect(false, "missing " .. l[1] .. " " .. k) end end end
   for c = 1, 110 do local k = RR.errorKey(c) if not RR.texts[k] then t:expect(false, "no text for " .. k) end local d = RR.errorKey(c, true) if not RR.texts[d] then t:expect(false, d) end end
   self.pending, self.page = { email = "a@example.com" }, "code" self:render() self.pending, self.page = nil, "welcome"
@@ -36,6 +39,7 @@ function QuickApp:onInit()
     t:expect(view(self, "tabRooms", "value") == "true" and view(self, "tabHome", "value") == "false", "only the open tab is marked")
     t:assert_eq({ view(self, "tabRooms", "text"), view(self, "tabHome", "text") }, { RR.t("tab_rooms"), RR.t("tab_home") }, "tab text does not change")
     t:expect(view(self, "rooms", "visible") and not view(self, "btnStart", "visible"), "rooms tab")
+    self:uiPress({ elementName = "c2" }) t:assert_eq({ self.robots.demo.set.passes, view(self, "passes_2", "value"), view(self, "passes_1", "value") }, { 2, "true", "false" }, "passes chosen with a button") self:uiPress({ elementName = "c1" })
     self:uiClean()
     t:expect(view(self, "msg", "text"):find("mindst ét rum", 1, true), "asks for a room")
     self:uiSetting({ elementName = "mode", values = { "vacuum" } })
@@ -68,7 +72,7 @@ function QuickApp:onInit()
             t:assert_eq(st.robots[1].docked, true, "state variable")
             t:assert_eq(#st.robots[1].rooms, 5, "rooms in state")
             self:uiTab({ elementName = "tabCare" })
-            t:expect(view(self, "btnDry", "text"):find("Stop tørring", 1, true), "dry button toggles")
+            t:expect(view(self, "btnDry", "text"):find("Stop", 1, true) and view(self, "btnDry", "value") == "true", "dry button toggles")
             self:uiDry()
             wait(function() return r.st.act ~= "drying" end, "drying stopped", function()
               io.err = 0 r:apply({ state = 12, battery = 50, error_code = 8 })
@@ -95,7 +99,7 @@ function QuickApp:onInit()
                 self:uiLogout()
                 t:assert_eq(self.page, "welcome", "demo left")
                 t:expect(next(self.childDevices) == nil, "demo devices removed")
-                page.result(t)
+                page.result(t, 35)
                 t:finish()
               end)
             end)

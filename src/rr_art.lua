@@ -75,6 +75,8 @@ function A.steps(step, title, sub, code)
   return img(frame(code and 270 or 200, "#2dd4bf", b))
 end
 
+function A.info(s) return img(frame(56, "#4ade80", txt(320, 35, 18, "#94a3b8", s, { a = "middle", w = 590 }))) end
+
 function A.care(r)
   local t, b, y = RR.t, "", 84
   b = txt(30, 44, 24, "#f8fafc", t("care"), { b = true }) .. txt(610, 44, 16, "#94a3b8", r.name, { a = "end", w = 300 })

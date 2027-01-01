@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 - 2027-01-01
+
+- Fixed: several controls never appeared on the HC3 web page unless they were visible when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change. Checked on a real HC3 in demo mode
+- Cleaning mode, water and passes are chosen with buttons, where the chosen one is filled. Start, Pause and Dock show what the robot is doing
+- The code is sent when the sixth digit is entered
+- Messages disappear when another tab is opened
+
 ## 1.0.3 - 2027-01-01
 
 - Fixed: on the HC3 web page, a shared row could show the contents of the page before. HC3 does not update hidden elements, so rows are now opened before their contents are sent
