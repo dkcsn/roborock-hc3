@@ -3,6 +3,7 @@
 --%%manufacturer:Roborock
 --%%model:HC3 integration
 --%%description:Roborock robot vacuums on HC3: guided sign-in, dashboard, child devices and an API for scenes and QuickApps
+--%%uid:78fa0bad-4a5c-400b-8b42-f4be20bd5570
 --%%var:email=""
 --%%useUiView:false
 --%%file:src/rr_crypto.lua,rr_crypto
@@ -30,7 +31,7 @@
 --%%u:{label="msg",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the rr_* files.
-RR.VERSION = "1.0.4"
+RR.VERSION = "1.0.5"
 local K = RR.cloud
 
 function QuickApp:onInit()

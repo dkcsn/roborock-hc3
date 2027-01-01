@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2027-01-01
+
+- The QuickApp now has a fixed UUID, so other QuickApps can find it whatever it is called. Nothing else is changed
+
 ## 1.0.4 - 2027-01-01
 
 - Fixed: several controls never appeared on the HC3 web page unless they were visible when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change. Checked on a real HC3 in demo mode
