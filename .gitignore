@@ -1,0 +1,5 @@
+.DS_Store
+.env
+.flua.lua
+.run_*
+.shots.lua
