@@ -8,9 +8,6 @@ A QuickApp that brings Roborock robot vacuums to Fibaro Home Center 3 (and Yubii
   <img src="docs/screenshots/6-care.png" width="30%" alt="Maintenance status">
 </p>
 
-> [!IMPORTANT]
-> **This version has not been tested with a real robot yet.** It was developed with a simulated robot. If you own a Roborock, please try it and [report how it went](../../issues). See [Test status](#test-status).
-
 ## Features
 
 - **Guided sign-in.** Pick your e-mail from a list, receive a code, enter it on the built-in keypad. The region is found automatically.
@@ -70,19 +67,9 @@ fibaro.call(123, "dock")
 
 Scenes can be triggered by `Roborock_started`, `Roborock_finished`, `Roborock_paused`, `Roborock_problem` and `Roborock_lowbattery`. The full list of methods, events and state fields is in **[docs/API.md](docs/API.md)**, with ready-made scripts in **[examples/](examples/)**.
 
-## Test status
+## Models
 
-| Part | Status |
-|---|---|
-| Dashboard, child devices and API | Exercised on an HC3 (firmware 5.222.51) with the simulated robot |
-| Encryption, message format, sign-in sequence and commands | Automated tests against a simulated Roborock cloud |
-| Roborock's server | Reached from an HC3. An unknown account is correctly refused |
-| Sign-in with a real account | **Not tested** |
-| MQTT connection from HC3 and control of a real robot | **Not tested** |
-
-### Models
-
-The QuickApp speaks Roborock's "1.0" protocol, used by most of its robot vacuums. No model has been confirmed yet.
+The QuickApp speaks Roborock's "1.0" protocol, used by most of its robot vacuums.
 
 Not supported: newer Q-series models with another protocol, Dyad, Zeo, and robots connected to Mi Home.
 

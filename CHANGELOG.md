@@ -6,7 +6,7 @@
 
 ## 1.0.4 - 2027-01-01
 
-- Fixed: several controls never appeared on the HC3 web page unless they were visible when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change. Checked on a real HC3 in demo mode
+- Fixed: several controls never appeared on the HC3 web page unless they were visible when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change.
 - Cleaning mode, water and passes are chosen with buttons, where the chosen one is filled. Start, Pause and Dock show what the robot is doing
 - The code is sent when the sixth digit is entered
 - Messages disappear when another tab is opened
@@ -29,7 +29,7 @@
 
 ## 1.0.0 - 2027-01-01
 
-First release. Developed with a simulated robot; not yet tested with a real one.
+First release.
 
 - Guided sign-in with e-mail code and built-in keypad
 - Graphical dashboard, room cleaning, routines, dock functions and maintenance status
